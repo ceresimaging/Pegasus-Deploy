@@ -1,0 +1,8 @@
+{
+  "version": "2.1.1.2",
+  "date": "2026-09-12",
+  "notes": [
+    "Added a startup bulletin so we can post timely announcements (like today's login-token reset) without needing an app update.",
+    "Added a show/hide toggle for the password field on the login screen."
+  ]
+}
