@@ -1,4 +1,4 @@
 {
   "title": "Greetings Pilots",
-  "message": "September 11, 2026\n\nWe reset pilot login tokens today while rotating credentials. If your flight plans aren't loading, go to Settings > Advanced Settings > Logout, then log back in with your Works username and password."
+  "message": "December 4, 2026\n\nA new Pegasus release is coming soon that will change the way you log in. Pegasus will use your Ceres account instead of a Works username and password.\n\nUntil then, keep using Pegasus as you do now. We will let you know when the new version is ready to install."
 }
