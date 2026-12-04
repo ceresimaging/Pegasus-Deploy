@@ -1,0 +1,8 @@
+{
+  "version": "2.1.1.5",
+  "date": "2026-12-04",
+  "notes": [
+    "Beta: the sign-in screen and first-launch message now say to sign in with your own Ceres account and to log out when you finish, since iPads are shared between pilots.",
+    "Includes everything in 2.1.1.4: Ceres account sign-in, and takeoff and landing detection for flight times."
+  ]
+}
