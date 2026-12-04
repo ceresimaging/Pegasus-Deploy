@@ -34,6 +34,20 @@ After installing, trust the developer certificate:
 4. If adding a new version, create a JSON file in `releases/` and add it to `releases/index.json`
 5. Commit and push
 
+## Internal Beta Builds
+
+Staff-only builds live in `beta/`, separate from the pilot install above. Nothing in the root is touched.
+
+**https://ceresimaging.github.io/Pegasus-Deploy/beta/**
+
+1. Export the beta `.ipa` from Xcode (Distribute App > Enterprise)
+2. Save it as `beta/Pegasus.ipa`
+3. Set `bundle-version` in `beta/manifest.plist` and the version text in `beta/index.html`
+4. Make sure the version is in `prod_versions` in `pegasus.json`, or the app shows "not supported"
+5. Commit and push
+
+The beta uses the same bundle identifier as the pilot app, so installing it replaces the pilot version on that device. The repo is public, so the beta link is unlisted, not private.
+
 ## Adding Release Notes
 
 Drop a new JSON file in `releases/`:

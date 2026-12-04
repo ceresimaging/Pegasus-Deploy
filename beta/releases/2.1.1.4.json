@@ -1,0 +1,10 @@
+{
+  "version": "2.1.1.4",
+  "date": "2026-12-04",
+  "notes": [
+    "Beta: sign-in now uses your Ceres account (the same login as the other Ceres apps) instead of a separate Pegasus username and password. It is a one-time sign-in on each device.",
+    "Pilots whose old login was retired now see a short explanation of the change the first time they open the app, and the sign-in card is laid out cleanly.",
+    "Flight times: Pegasus now detects takeoff and landing from GPS ground speed and sends the flight start, end and time zone with the flight report.",
+    "Flight reports use the detected takeoff date, and the report date picker is limited to the last 30 days."
+  ]
+}

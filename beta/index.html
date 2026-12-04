@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pegasus Beta — Install</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #0f1f0f;
+    --bg-card: #162416;
+    --bg-card-hover: #1c2e1c;
+    --green-dark: #1b5e20;
+    --green-mid: #2e7d32;
+    --green-bright: #4caf50;
+    --green-lime: #8bc34a;
+    --yellow: #cddc39;
+    --orange: #ff9800;
+    --orange-bright: #f57c00;
+    --orange-deep: #e65100;
+    --text-primary: #e8f5e9;
+    --text-secondary: #81c784;
+    --text-muted: #4a7a4a;
+    --border: #2a4a2a;
+    --glow-green: rgba(76, 175, 80, 0.15);
+    --glow-orange: rgba(255, 152, 0, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Subtle grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(76, 175, 80, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(76, 175, 80, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Top ambient glow */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 600px;
+    background: radial-gradient(ellipse, rgba(76, 175, 80, 0.08) 0%, rgba(255, 152, 0, 0.04) 40%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    text-align: center;
+    padding: 3rem 0 2.5rem;
+  }
+
+  .hero-logo {
+    width: 420px;
+    height: auto;
+    margin-bottom: 0.5rem;
+    border-radius: 12px;
+  }
+
+  @keyframes logoFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .hero-version {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--green-bright);
+    background: rgba(76, 175, 80, 0.1);
+    border: 1px solid rgba(76, 175, 80, 0.2);
+    border-radius: 100px;
+    padding: 0.35rem 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-version .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green-bright);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero-org {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Install Button ── */
+  .install-section {
+    text-align: center;
+    padding: 1rem 0 2.5rem;
+  }
+
+  .install-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: linear-gradient(135deg, var(--green-mid) 0%, var(--green-dark) 100%);
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    padding: 1.1rem 3rem;
+    border-radius: 14px;
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    box-shadow:
+      0 0 30px rgba(76, 175, 80, 0.15),
+      0 4px 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .install-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.05) 100%);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .install-btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 50px rgba(76, 175, 80, 0.25),
+      0 8px 30px rgba(0, 0, 0, 0.4);
+    border-color: rgba(76, 175, 80, 0.5);
+  }
+
+  .install-btn:hover::before { opacity: 1; }
+
+  .install-btn:active {
+    transform: translateY(0);
+  }
+
+  .install-btn svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  .install-note {
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* ── Steps ── */
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .step {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: background 0.2s;
+  }
+
+  .step:hover {
+    background: var(--bg-card-hover);
+  }
+
+  .step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  .step:first-child .step-number {
+    background: rgba(76, 175, 80, 0.15);
+    color: var(--green-bright);
+  }
+
+  .step:last-child .step-number {
+    background: rgba(255, 152, 0, 0.15);
+    color: var(--orange);
+  }
+
+  .step h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+  }
+
+  .step p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .step code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--green-lime);
+    background: rgba(139, 195, 74, 0.1);
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+  }
+
+  .step .trust-path {
+    margin-top: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    line-height: 2;
+    color: var(--text-secondary);
+  }
+
+  .trust-path span {
+    color: var(--orange);
+  }
+
+  /* ── Release Notes ── */
+  .releases {
+    margin-bottom: 3rem;
+  }
+
+  .releases-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+
+  .releases-header h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .releases-header .archive-label {
+    font-size: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .release {
+    border-left: 2px solid var(--border);
+    margin-left: 0.5rem;
+    padding-left: 1.25rem;
+    padding-bottom: 0.5rem;
+    position: relative;
+  }
+
+  .release::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 1.1rem;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+
+  .release.latest {
+    border-left-color: var(--green-bright);
+  }
+
+  .release.latest::before {
+    background: var(--green-bright);
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.5);
+  }
+
+  .release-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+
+  .release-header .left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .release-header .version-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--green-bright);
+  }
+
+  .release.latest .release-header .version-num {
+    color: var(--green-lime);
+  }
+
+  .release-header .badge {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.2em 0.6em;
+    border-radius: 4px;
+    background: rgba(76, 175, 80, 0.15);
+    color: var(--green-bright);
+  }
+
+  .release-header .date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .release-body {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .release-body ol, .release-body ul {
+    padding-left: 1.25rem;
+  }
+
+  .release-body li {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 0.25rem;
+  }
+
+  .release-body li::marker {
+    color: var(--text-muted);
+  }
+
+  .releases-search {
+    margin-bottom: 1.25rem;
+  }
+
+  .releases-search input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .releases-search input:focus {
+    border-color: var(--green-bright);
+  }
+
+  .releases-search input::placeholder {
+    color: var(--text-muted);
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .page { padding: 1.5rem 1rem 3rem; }
+    .hero-logo { width: 180px; }
+    .steps { grid-template-columns: 1fr; }
+    .install-btn { width: 100%; justify-content: center; padding: 1.1rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Hero -->
+  <section class="hero">
+    <video class="hero-logo" autoplay loop muted playsinline>
+      <source src="../assets/logo-animation.webm" type="video/webm">
+      <img src="../assets/logo.webp" alt="Pegasus">
+    </video>
+    <p class="hero-org">INTERNAL BETA v2.1.1.4 &middot; by <a href="https://ceres.ai" style="color:var(--text-muted);text-decoration:none;">Ceres AI</a></p>
+    <a href="https://ceres.ai"><img src="https://ceres.ai/hubfs/CeresAI%20logo%20refresh%20round%202-01%203.png" alt="Ceres AI" style="width:140px;margin-top:0.5rem;opacity:0.7;"></a>
+  </section>
+
+  <!-- Install -->
+  <section class="install-section">
+    <a class="install-btn"
+       href="itms-services://?action=download-manifest&url=https://ceresimaging.github.io/Pegasus-Deploy/beta/manifest.plist">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Tap to Install Pegasus Beta
+    </a>
+    <p class="install-note">Open this page in Safari on your iOS device.</p>
+    <p class="install-note"><strong>Ceres staff testing only.</strong> This replaces the pilot version of Pegasus on this device, and it uses live production data. Pilots should use the normal install page.</p>
+  </section>
+
+  <!-- Steps -->
+  <section class="steps">
+    <div class="step">
+      <div class="step-number">1</div>
+      <h3>Open in Safari</h3>
+      <p>This install link only works in <code>Safari</code>. Other browsers will block the enterprise download.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">2</div>
+      <h3>Trust Developer</h3>
+      <p>After installing, authorize the app:</p>
+      <div class="trust-path">
+        Settings &rsaquo; General &rsaquo;<br>
+        VPN &amp; Device Management &rsaquo;<br>
+        <span>Ceres AI, Inc.</span> &rsaquo; <span>Trust</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Release Notes -->
+  <section class="releases">
+    <div class="releases-header">
+      <h2>Release Notes</h2>
+      <span class="archive-label">Changelog</span>
+    </div>
+
+    <!-- Dynamically loaded from releases/*.json -->
+    <div class="releases-search">
+      <input type="text" id="releaseSearch" placeholder="Search releases..." />
+    </div>
+    <div id="releases-container"></div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p><a href="https://ceres.ai" style="color:var(--text-muted);text-decoration:none;">Ceres AI</a> &middot; 2026</p>
+  </footer>
+
+</div>
+
+<script>
+function versionSort(a, b) {
+  const pa = a.split('.').map(Number);
+  const pb = b.split('.').map(Number);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const na = pa[i] || 0, nb = pb[i] || 0;
+    if (na !== nb) return nb - na;
+  }
+  return 0;
+}
+
+async function loadReleases() {
+  const container = document.getElementById('releases-container');
+  const indexRes = await fetch('../releases/index.json');
+  const files = await indexRes.json();
+
+  const releases = [];
+  // Beta-only notes live in beta/releases/, ahead of the pilot releases in ../releases/.
+  const betaRes = await fetch('releases/index.json');
+  const betaFiles = await betaRes.json();
+  for (const file of betaFiles) {
+    try {
+      const res = await fetch('releases/' + file);
+      releases.push(await res.json());
+    } catch(e) { console.warn('Failed to load beta', file); }
+  }
+  for (const file of files) {
+    try {
+      const res = await fetch('../releases/' + file);
+      releases.push(await res.json());
+    } catch(e) { console.warn('Failed to load', file); }
+  }
+
+  releases.sort((a, b) => versionSort(a.version, b.version));
+  window._releases = releases;
+  renderReleases(releases);
+}
+
+function renderReleases(releases) {
+  const container = document.getElementById('releases-container');
+  container.innerHTML = '';
+  releases.forEach((r, i) => {
+    const isLatest = i === 0;
+    const date = new Date(r.date + 'T00:00:00');
+    const dateStr = date.toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
+    const notes = r.notes.map(n => '<li>' + n + '</li>').join('');
+
+    container.innerHTML += `
+      <div class="release ${isLatest ? 'latest' : ''}">
+        <div class="release-header">
+          <span class="left">
+            <span class="version-num">${r.version}</span>
+            ${isLatest ? '<span class="badge">Latest</span>' : ''}
+          </span>
+          <span class="date">${dateStr}</span>
+        </div>
+        <div class="release-body"><ul>${notes}</ul></div>
+      </div>`;
+  });
+}
+
+document.getElementById('releaseSearch').addEventListener('input', function(e) {
+  const q = e.target.value.toLowerCase();
+  if (!q) { renderReleases(window._releases); return; }
+  const filtered = window._releases.filter(r =>
+    r.version.includes(q) ||
+    r.notes.some(n => n.toLowerCase().includes(q))
+  );
+  renderReleases(filtered);
+});
+
+loadReleases();
+</script>
+
+</body>
+</html>
