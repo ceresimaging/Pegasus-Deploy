@@ -1,0 +1,8 @@
+{
+  "version": "2.1.1.6",
+  "date": "2026-12-04",
+  "notes": [
+    "Fixes a crash on launch that could happen after the app had saved its flight statistics (found in the 2.1.1.4 and 2.1.1.5 betas). If the beta keeps crashing, delete and reinstall it once.",
+    "The sign-in card now shows a spinner and what is happening while you wait after signing in: finishing sign-in, then checking your account, with a note if it is taking a while."
+  ]
+}
