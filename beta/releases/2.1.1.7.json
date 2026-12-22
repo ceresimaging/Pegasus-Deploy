@@ -1,0 +1,10 @@
+{
+  "version": "2.1.1.7",
+  "date": "2026-12-22",
+  "notes": [
+    "Flight report: the report screen now shows the detected Flight start and Flight end, and you can change them with Set time, or remove them with Clear.",
+    "Opening the report freezes the detected takeoff and landing, so they do not change while you fill it in. Backing out unfreezes them if no landing was detected yet.",
+    "Flight times are checked before you submit: the end cannot be before the start, cannot be in the future, and cannot be more than 30 days old.",
+    "Flight start and end are now sent as UTC. The report date is the flight end, or the time you submit if there is no end."
+  ]
+}
